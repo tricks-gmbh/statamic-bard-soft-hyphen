@@ -2,6 +2,10 @@
 
 All notable changes to this addon are documented in this file.
 
+## 1.0.1
+
+- Fix the PHP version matrix in the test workflow. No changes to the addon itself.
+
 ## 1.0.0
 
 - Bard toolbar button that inserts a soft hyphen (U+00AD) at the cursor.
