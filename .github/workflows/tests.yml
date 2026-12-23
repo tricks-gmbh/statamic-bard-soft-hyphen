@@ -12,13 +12,18 @@ jobs:
       matrix:
         php: ['8.3', '8.4', '8.5']
         testbench: ['^10.8', '^11.0']
+        exclude:
+          # Laravel 12 (Testbench 10) does not fully support PHP 8.5.
+          - php: '8.5'
+            testbench: '^10.8'
     name: PHP ${{ matrix.php }} / Testbench ${{ matrix.testbench }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
-          php: ${{ matrix.php }}
+          php-version: ${{ matrix.php }}
           coverage: none
+      - run: php --version
       - run: composer require "orchestra/testbench:${{ matrix.testbench }}" --dev --no-update
       - run: composer update --prefer-dist --no-interaction --no-progress
       - run: vendor/bin/phpunit
