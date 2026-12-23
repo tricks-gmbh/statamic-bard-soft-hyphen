@@ -6,7 +6,9 @@ Long compound words such as *Donaudampfschiffahrtsgesellschaftskapitän* break l
 
 This addon gives editors a toolbar button to insert soft hyphens and marks every soft hyphen in the text with a small **SHY** label, so they can see where words may break.
 
-![Soft hyphens marked in the Bard editor](docs/editor.png)
+![Soft hyphens marked in the Bard editor](https://raw.githubusercontent.com/tricks-gmbh/statamic-bard-soft-hyphen/main/docs/screenshot-editor.png)
+
+![Long words breaking at soft hyphens on a small screen](https://raw.githubusercontent.com/tricks-gmbh/statamic-bard-soft-hyphen/main/docs/screenshot-frontend.png)
 
 ## Features
 
@@ -37,7 +39,7 @@ php artisan vendor:publish --tag=bard-soft-hyphen --force
 
 Enable the **SHY** button for a Bard field in the blueprint editor:
 
-![SHY button in the Bard button configuration](docs/toolbar-setting.png)
+![SHY button in the Bard button configuration](https://raw.githubusercontent.com/tricks-gmbh/statamic-bard-soft-hyphen/main/docs/screenshot-toolbar.png)
 
 Or add `softhyphen` to the field's `buttons` in YAML:
 
@@ -56,6 +58,13 @@ Place the cursor inside a word and click **SHY** to insert a soft hyphen. The ma
 
 The markers only exist in the control panel. On the frontend the soft hyphen behaves like any other soft hyphen: invisible, unless the browser breaks the word at that point.
 
+Backspace and Delete remove a soft hyphen like any other character.
+
+## Limitations
+
+- Markers and the button are available in Bard fields only, not in Text or Textarea fields.
+- Soft hyphens are inserted manually. The addon does not hyphenate text automatically.
+
 ## Development
 
 ```bash
@@ -69,7 +78,11 @@ The built assets in `public/build` are committed so the addon works without a bu
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md).
+See [CHANGELOG.md](https://github.com/tricks-gmbh/statamic-bard-soft-hyphen/blob/main/CHANGELOG.md).
+
+## Support
+
+Found a bug or have a question? Please [open an issue on GitHub](https://github.com/tricks-gmbh/statamic-bard-soft-hyphen/issues). Support is provided by the community and the maintainers on a best-effort basis.
 
 ## Credits
 
@@ -77,4 +90,4 @@ Developed by [tricks GmbH](https://tricks.de).
 
 ## License
 
-MIT. See [LICENSE.md](LICENSE.md).
+MIT. See [LICENSE.md](https://github.com/tricks-gmbh/statamic-bard-soft-hyphen/blob/main/LICENSE.md).

@@ -21,6 +21,16 @@ function createSoftHyphenExtension(tiptap) {
 
     const pluginKey = new PluginKey('softHyphenMarkers');
 
+    // The label is attached to an empty element placed right before the soft hyphen instead of
+    // to the soft hyphen itself. When the browser breaks the word there, the soft hyphen's own
+    // box no longer sits where its hyphen is drawn, but this element stays at the end of the line.
+    function createMarker() {
+        const marker = document.createElement('span');
+        marker.className = 'bard-shy';
+        marker.setAttribute('aria-hidden', 'true');
+        return marker;
+    }
+
     function buildDecorations(doc) {
         const decorations = [];
 
@@ -31,7 +41,13 @@ function createSoftHyphenExtension(tiptap) {
             let index = text.indexOf(SOFT_HYPHEN);
 
             while (index !== -1) {
-                decorations.push(Decoration.inline(pos + index, pos + index + 1, { class: 'bard-shy' }));
+                decorations.push(
+                    Decoration.widget(pos + index, createMarker, {
+                        side: 1,
+                        ignoreSelection: true,
+                        key: 'bard-shy',
+                    }),
+                );
                 index = text.indexOf(SOFT_HYPHEN, index + 1);
             }
         });
@@ -48,6 +64,29 @@ function createSoftHyphenExtension(tiptap) {
                     () =>
                     ({ commands }) =>
                         commands.insertContent(SOFT_HYPHEN),
+            };
+        },
+
+        // Browsers treat the soft hyphen as invisible and would delete the marker element next
+        // to it instead, which the editor immediately restores. Delete the soft hyphen ourselves.
+        addKeyboardShortcuts() {
+            const deleteSoftHyphen =
+                (direction) =>
+                ({ editor }) => {
+                    const { doc, selection } = editor.state;
+                    if (!selection.empty) return false;
+
+                    const from = direction < 0 ? selection.from - 1 : selection.from;
+                    const to = from + 1;
+                    if (from < 0 || to > doc.content.size) return false;
+                    if (doc.textBetween(from, to) !== SOFT_HYPHEN) return false;
+
+                    return editor.commands.deleteRange({ from, to });
+                };
+
+            return {
+                Backspace: deleteSoftHyphen(-1),
+                Delete: deleteSoftHyphen(1),
             };
         },
 
