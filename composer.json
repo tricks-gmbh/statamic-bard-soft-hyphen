@@ -1,0 +1,61 @@
+{
+    "name": "tricks/bard-soft-hyphen",
+    "description": "Insert and visualize soft hyphens (&shy;) in Statamic's Bard editor.",
+    "type": "statamic-addon",
+    "license": "MIT",
+    "keywords": [
+        "statamic",
+        "statamic-addon",
+        "bard",
+        "soft-hyphen",
+        "shy",
+        "hyphenation",
+        "typography"
+    ],
+    "homepage": "https://tricks.de",
+    "authors": [
+        {
+            "name": "tricks GmbH",
+            "homepage": "https://tricks.de"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/tricks-gmbh/statamic-bard-soft-hyphen/issues",
+        "source": "https://github.com/tricks-gmbh/statamic-bard-soft-hyphen"
+    },
+    "autoload": {
+        "psr-4": {
+            "Tricks\\BardSoftHyphen\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tricks\\BardSoftHyphen\\Tests\\": "tests"
+        }
+    },
+    "require": {
+        "php": "^8.3",
+        "statamic/cms": "^6.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.8 || ^11.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "pixelfear/composer-dist-plugin": true
+        }
+    },
+    "extra": {
+        "statamic": {
+            "name": "Bard Soft Hyphen",
+            "description": "Insert and visualize soft hyphens in the Bard editor."
+        },
+        "laravel": {
+            "providers": [
+                "Tricks\\BardSoftHyphen\\ServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

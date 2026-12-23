@@ -1,0 +1,6 @@
+/node_modules
+/vendor
+/public/hot
+composer.lock
+.phpunit.result.cache
+.phpunit.cache

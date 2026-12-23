@@ -1,0 +1,10 @@
+# Changelog
+
+All notable changes to this addon are documented in this file.
+
+## 1.0.0
+
+- Bard toolbar button that inserts a soft hyphen (U+00AD) at the cursor.
+- Every soft hyphen in the editor is marked with a small "SHY" label, including ones pasted from other sources.
+- Dark mode support for the markers.
+- English and German translations.

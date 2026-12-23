@@ -1,0 +1,13 @@
+{
+    "name": "bard-soft-hyphen",
+    "private": true,
+    "type": "module",
+    "license": "MIT",
+    "scripts": {
+        "dev": "vite build --watch",
+        "build": "vite build"
+    },
+    "devDependencies": {
+        "vite": "^8.4.5"
+    }
+}
